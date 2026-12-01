@@ -621,6 +621,11 @@ class Ui_MainWindow(object):
 
         self.vlay_dungeon_entrance_rando.addWidget(self.option_randomize_entrances)
 
+        self.option_hint_dungeon_entrances = QCheckBox(self.box_entrance_rando)
+        self.option_hint_dungeon_entrances.setObjectName(u"option_hint_dungeon_entrances")
+
+        self.vlay_dungeon_entrance_rando.addWidget(self.option_hint_dungeon_entrances)
+
 
         self.vlay_entrance_rando.addLayout(self.vlay_dungeon_entrance_rando)
 
@@ -2056,6 +2061,7 @@ class Ui_MainWindow(object):
         self.box_entrance_rando.setTitle(QCoreApplication.translate("MainWindow", u"Entrance Randomization", None))
         self.label_for_option_randomize_entrances.setText(QCoreApplication.translate("MainWindow", u"Randomize Dungeon Entrances", None))
         self.option_randomize_entrances.setCurrentText("")
+        self.option_hint_dungeon_entrances.setText(QCoreApplication.translate("MainWindow", u"Fi Hints Dungeon Entrances", None))
         self.option_randomize_trials.setText(QCoreApplication.translate("MainWindow", u"Randomize Silent Realm Gates", None))
         self.label_for_option_random_start_entrance.setText(QCoreApplication.translate("MainWindow", u"Randomize Starting Spawn", None))
         self.option_limit_start_entrance.setText(QCoreApplication.translate("MainWindow", u"Limit Starting Location", None))

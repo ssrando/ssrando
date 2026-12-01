@@ -855,6 +855,14 @@
                  </property>
                 </widget>
                </item>
+               <item>
+               <!-- Hint dungeon er-->
+               <widget class="QCheckBox" name="option_hint_dungeon_entrances">
+               <property name="text">
+                <string>Fi Hints Dungeon Entrances</string>
+               </property>
+              </widget>
+               </item>
               </layout>
              </item>
              <item>

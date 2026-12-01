@@ -195,6 +195,12 @@
         **All Surface Dungeons**: all surface dungeons entrances are shuffled with each other.
         **All Surface Dungeons + Sky Keep** - all surface dungeon entrances AND the Sky Keep entrance are shuffled with each other."
   ui: option_randomize_entrances
+- name: Fi Hints Dungeon Entrances
+  command: hint-dungeon-entrances
+  type: boolean
+  default: false
+  help: "If Dungeon Entrances are randomized, Fi will specify where each dungeon can be found (when you ask her about **Dungeons & ER**). Includes all entrances that could be relevant based on your settings."
+  ui: option_hint_dungeon_entrances
 - name: Randomize Silent Realms
   command: randomize-trials
   type: boolean

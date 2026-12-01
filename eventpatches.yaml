@@ -716,7 +716,7 @@
   - name: Fi Call Text
     type: textadd
     unk1: 2 # Fi text box background
-    text: "You called for me, Master?\n[1]Required Dungeons[2]Information and Warp[3]Current Status[4-]Never mind."
+    text: "You called for me, Master?\n[1]Dungeons & ER[2]Warp & Help[3]Current Status[4-]Never mind."
   - name: Display Fi Call Text
     type: flowadd
     flow:
@@ -751,14 +751,49 @@
     type: flowadd
     flow:
       type: type1
-      next: -1
+      next: Display Fi Pre Dungeon Entrances Text # 1
       param3: 68
       param4: Fi Required Dungeon Text
+  # - name: Fi Dungeon Entrances Text 1
+  #   type: textadd
+  #   unk1: 2
+  #   text: 
+  - name: Fi Pre Dungeon Entrances Text
+    type: textadd
+    unk1: 2
+    text: "To challenge us, the goddesses have\n<r<displaced the dungeons>> around this\nworld...\n(<ye<Entrance →>> <b<Dungeon>>)"
+  - name: Display Fi Pre Dungeon Entrances Text
+    onlyif: Option "hint-dungeon-entrances" Enabled & Option "randomize-entrances" Is Not "None"
+    type: flowadd
+    flow:
+      type: type1
+      next: Display Fi Dungeon Entrances Text
+      param3: 68
+      param4: Fi Pre Dungeon Entrances Text
+  - name: Display Fi Dungeon Entrances Text # 1
+    onlyif: Option "hint-dungeon-entrances" Enabled & Option "randomize-entrances" Is Not "None"
+    type: flowadd
+    flow:
+      type: type1
+      next: -1 # Display Fi Dungeon Entrances Text 2
+      param3: 68
+      param4: Fi Dungeon Entrances Text
+  # - name: Fi Dungeon Entrances Text 2
+  #   type: textadd
+  #   unk1: 2
+  #   text: 
+  # - name: Display Fi Dungeon Entrances Text 2
+  #   type: flowadd
+  #   flow:
+  #     type: type1
+  #     next: -1
+  #     param3: 68
+  #     param4: Fi Dungeon Entrances Text 2
 #flows for info option
   - name: Fi Info and Warp Text
     type: textadd
     unk1: 2 # Fi text box background
-    text: "Yes, Master. What information do\nyou seek?\n[1]Hints[2]Warp to Start[3]Play Time[4-]Never mind."
+    text: "Yes, Master. What information do\nyou seek?\n[1]Hints[2]Warp to Spawn[3]Play Time[4-]Never mind."
   - name: Display Fi Info and Warp Text
     type: flowadd
     flow:
