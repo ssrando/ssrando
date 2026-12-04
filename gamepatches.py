@@ -2257,7 +2257,7 @@ class GamePatcher:
             AC_ENTRANCE: DUNGEON_COLORS[AC] + "AC",
             SSH_ENTRANCE: DUNGEON_COLORS[SSH] + "SSH",
             FS_ENTRANCE: DUNGEON_COLORS[FS] + "FS",
-            SK_ENTRANCE: DUNGEON_COLORS[SK] + "SK",
+            SK_ENTRANCE: DUNGEON_COLORS[SK] + "Sky Keep",
         }
         # We want to hint all dungeon entrances if EUD is off, or if
         # (maybe just for fun?) it's on but 0 dungeons are required I guess...
