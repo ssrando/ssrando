@@ -6,7 +6,8 @@
     "schedule:monthly"
   ],
   "ignoreDeps": [
-    "python"
+    "python",
+    "rust"
   ],
   "updateNotScheduled": false
 }
