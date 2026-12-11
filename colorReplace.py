@@ -3,7 +3,7 @@ import numpy as np
 import colorsys
 
 
-def replace_mask(texture: np.mat, mask: np.mat, new_color: str) -> np.mat:
+def replace_mask(texture: np.array, mask: np.array, new_color: str) -> np.array:
     mask_inv = cv2.bitwise_not(mask)
 
     new_color = cvt_hex_to_RGBA(new_color)
@@ -12,7 +12,7 @@ def replace_mask(texture: np.mat, mask: np.mat, new_color: str) -> np.mat:
     unmaskedTexture = cv2.bitwise_and(texture, texture, mask=mask)
 
     maskedTexture = cv2.bitwise_or(texture, texture, mask=mask_inv)
-    maskedTexture = cv2.cvtColor(maskedTexture, cv2.COLOR_BGR2HSV)
+    maskedTexture = cv2.cvtColor(maskedTexture.astype(np.uint8), cv2.COLOR_BGR2HSV)
     hChannel = maskedTexture[:, :, 0]
     sChannel = maskedTexture[:, :, 1]
     vChannel = maskedTexture[:, :, 2]
