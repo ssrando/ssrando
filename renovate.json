@@ -6,6 +6,7 @@
     "schedule:monthly"
   ],
   "lockFileMaintenance": {
+    "enabled": true,
     "schedule": "monthly"
   },
   "ignoreDeps": [
