@@ -2767,7 +2767,7 @@ class GamePatcher:
             for (id, room), (params, actor_name) in loc_params:
                 # replace the dusk relic objects with randomized items
                 if trial_relic_patches and actor_name == "AncJwls":
-                    (sceneflag, itemid) = trial_relic_patches.pop()
+                    sceneflag, itemid = trial_relic_patches.pop()
                     # 9 is the rando item subtype forcing a textbox
                     params1 = 0xFF9C0200
                     params1 = mask_shift_set(params1, 0xFF, 10, sceneflag)
