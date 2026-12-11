@@ -5,6 +5,9 @@
     "group:allNonMajor",
     "schedule:monthly"
   ],
+  "lockFileMaintenance": {
+    "schedule": "monthly"
+  },
   "ignoreDeps": [
     "python",
     "rust"
