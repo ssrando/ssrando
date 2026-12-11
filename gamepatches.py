@@ -2247,6 +2247,33 @@ class GamePatcher:
         else:
             required_dungeons_text = break_lines(", ".join(colorful_dungeon_text), 44)
 
+        # FI TEXT FOR RANDOMIZED DUNGEON ENTRANCES:
+
+        # Convert the entrance name to the vanilla dungeon acronym for brevity & readability
+        vanilla_dungeon_acronyms = {
+            SV_ENTRANCE: DUNGEON_COLORS[SV] + "SV",
+            ET_ENTRANCE: DUNGEON_COLORS[ET] + "ET",
+            LMF_ENTRANCE: DUNGEON_COLORS[LMF] + "LMF",
+            AC_ENTRANCE: DUNGEON_COLORS[AC] + "AC",
+            SSH_ENTRANCE: DUNGEON_COLORS[SSH] + "SSH",
+            FS_ENTRANCE: DUNGEON_COLORS[FS] + "FS",
+            SK_ENTRANCE: DUNGEON_COLORS[SK] + "Sky Keep",
+        }
+        # We want to hint all dungeon entrances if EUD is off, or if
+        # (maybe just for fun?) it's on but 0 dungeons are required I guess...
+        # Otherwise, only hint where required dungeons are
+        colorful_dungeon_entrances_text = [
+            f"{vanilla_dungeon_acronyms[entrance]} → >>{DUNGEON_COLORS[dungeon]}{dungeon}>>"
+            for entrance, dungeon in self.placement_file.dungeon_connections.items()
+            if (not self.options["empty-unrequired-dungeons"])
+            or (required_dungeon_count == 0)
+            or (dungeon in self.placement_file.required_dungeons)
+        ]
+
+        # patch dungeon entrances text in
+        # Unlike the required dungeons list, I can't use any one-liners like "All Dungeons"
+
+        dungeon_entrances_text = "\n".join(colorful_dungeon_entrances_text)
         fi_hint_chunks = []
         current_chunk = []
         current_chunk_len = 0
@@ -2273,6 +2300,30 @@ class GamePatcher:
                 "text": required_dungeons_text,
             }
         )
+
+        # we always patch the text, even if the option is disabled
+        self.eventpatches["006-8KenseiNormal"].append(
+            {
+                "name": "Fi Dungeon Entrances Text",
+                "type": "textadd",
+                "unk1": 2,
+                "text": dungeon_entrances_text,
+            }
+        )
+
+        # only if both dungeon ER and hint entrances are enabled,
+        # jump to the dungeon ER hint text after required dungeons
+        if (
+            self.options["hint-dungeon-entrances"]
+            and self.options["randomize-entrances"] != "None"
+        ):
+            req_dungeon_flow = next(
+                flow
+                for flow in self.eventpatches["006-8KenseiNormal"]
+                if flow["name"] == "Display Fi Required Dungeon Text"
+            )
+            req_dungeon_flow["flow"]["next"] = "Display Fi Pre Dungeon Entrances Text"
+
         if fi_hint_chunks:
             for ind, hints in enumerate(fi_hint_chunks):
                 self.eventpatches["006-8KenseiNormal"].append(
