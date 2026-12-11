@@ -497,7 +497,7 @@ class TEX0:
         yBlocks = -(self.height // -blockHeight)
         xBlocks = -(self.width // -blockWidth)
 
-        reorderedArray = np.empty(shape=(self.height, self.width, 4), dtype=np.uint8)
+        reorderedArray = np.empty(shape=(self.height, self.width, 4), dtype=np.int64)
 
         i = 0
 
