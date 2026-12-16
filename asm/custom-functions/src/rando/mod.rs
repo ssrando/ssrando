@@ -281,6 +281,17 @@ extern "C" fn rando_text_command_handler(
             let keys = DungeonflagManager::get_global_key_count(flow_element.param1) + 1;
             text_manager_set_num_args(&[keys.into()]);
         },
+        77 => {
+            // both night merchants select the column they buy this night with a storyflag
+            // this custom flow changes the storyflag to the next value
+            // choice count will always be 4
+            // choice storyflag will always be 652 since they share their flag
+            let choice_storyflag = flow_element.param1;
+            let choice_count = flow_element.param2;
+            let current_choice = StoryflagManager::get_value(choice_storyflag);
+            let new_value = (current_choice + 1) % choice_count;
+            StoryflagManager::set_to_value(choice_storyflag, new_value);
+        },
         _ => (),
     }
 }

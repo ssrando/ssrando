@@ -685,36 +685,6 @@ blr
 
 .close
 
-.open "d_a_npc_douguyanightNP.rel"
-.org @NextFreeSpace
-.global select_new_item_column
-select_new_item_column:
-; r5 is command
-cmplwi r5, 9 ; we only care about command 9 (custom for advancing what item row to buy)
-bne new_treasure_function_end
-; get current row
-lwz r3, STORYFLAG_MANAGER@sda21(r13)
-li r4, 0x28C
-bl FlagManager__getFlagOrCounter
-addi r3, r3, 1 ; advance 1 slot
-rlwinm r5,r3,0,30,31 ; only use last 2 bits, there are 4 options
-lwz r3, STORYFLAG_MANAGER@sda21(r13)
-li r4, 0x28C
-bl FlagManager__setFlagOrCounter
-; end of function we jumped out of
-new_treasure_function_end:
-lwz r31, 0x3C(r1)
-li r3, 1
-lwz r30, 0x38(r1)
-lwz r29, 0x34(r1)
-lwz r28, 0x30(r1)
-lwz r0, 0x44(r1)
-mtlr r0
-addi r1, r1, 0x40
-blr
-
-.close
-
 .open "d_a_obj_swrd_prjNP.rel" ; goddess wall
 .org @NextFreeSpace
 ; replaces the call to "isPlayingHarp" and adds the BotG requirement
