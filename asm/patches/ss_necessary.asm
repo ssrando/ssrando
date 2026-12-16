@@ -776,11 +776,6 @@ b 0x17C8
 .word -1 ; can always buy sacred shield
 .close
 
-.open "d_a_npc_douguyanightNP.rel"
-.org 0xBA0
-b select_new_item_column
-.close
-
 .open "d_t_skyEnemyNP.rel"
 .org 0x1270
 lis r3, 0x46DF ; float 28544.0, replaces 12000
