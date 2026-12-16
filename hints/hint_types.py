@@ -221,6 +221,30 @@ class ZoneItemHint(LocationHint):
 
 
 @dataclass
+class CubeZoneItemHint(LocationHint):
+    location_name_override: Optional[str] = field(default=None, init=False)
+    hint_type: str = field(init=False, default="cube_zone_item")
+    cube_zone: str
+
+    def to_stone_text(self, norm) -> str:
+        return f"<y<{norm(self.item)}>>{format_importance(self.importance, True)} can be found by uniting <r<{self.cube_zone}>> with the skies."
+
+    def to_fi_text(self, norm) -> str:
+        return f"I conjecture that uniting <r<{self.cube_zone}>> with the skies leads to <y<{norm(self.item)}>>{format_importance(self.importance, True)}."
+
+    def to_spoiler_log_text(self, norm) -> str:
+        return f"a cube in {self.cube_zone} leads to {self.item}{format_importance(self.importance)} [cube_zone]"
+
+    def to_spoiler_log_json(self):
+        return {
+            "location": self.location,
+            "item": self.item,
+            "type": self.hint_type,
+            "cube_zone": self.cube_zone,
+        }
+
+
+@dataclass
 class SotsGoalHint(LocationHint):
     location_name_override: Optional[str] = field(default=None, init=False)
     hint_type: str = field(init=False)
@@ -345,13 +369,15 @@ class FiHintWrapper(GossipStoneHintWrapper):
                 return 2
             if isinstance(hint, ZoneItemHint):
                 return 3
+            if isinstance(hint, CubeZoneItemHint):
+                return 4
             if isinstance(hint, LocationHint):
                 if hint.hint_type == "always":
-                    return 4
-                if hint.hint_type == "sometimes":
                     return 5
-                return 6
-            return 7
+                if hint.hint_type == "sometimes":
+                    return 6
+                return 7
+            return 8
 
         self.hints = sorted(hints, key=hint_order)
 

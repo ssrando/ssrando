@@ -501,10 +501,13 @@ class HintDistribution:
             text = self.areas.checks[loc].get("text")
             return LocationHint("precise_item", loc, item, importance, text)
 
-        if (zone_override := self.areas.checks[loc].get("cube_region")) is None:
-            zone_override = self.areas.checks[loc]["hint_region"]
+        if zone := self.areas.checks[loc].get("cube_region"):
+            if self.options["cube-sots"]:
+                return CubeZoneItemHint(loc, item, importance, zone)
+        else:
+            zone = self.areas.checks[loc]["hint_region"]
 
-        return ZoneItemHint(loc, item, importance, zone_override)
+        return ZoneItemHint(loc, item, importance, zone)
 
     def _create_random_hint(self):
         all_locations_without_hint = [

@@ -1666,7 +1666,7 @@
              <item>
               <widget class="QCheckBox" name="option_cube_sots">
                <property name="text">
-                <string>Separate Cube SotS Hints</string>
+                <string>Separate Cube SotS/item Hints</string>
                </property>
               </widget>
              </item>
