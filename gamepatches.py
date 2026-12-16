@@ -110,7 +110,7 @@ DEFAULT_AREA = OrderedDict(
     angle=0,
     area_link=-1,
     unk3=0,
-    dummy=b"\xFF\xFF\xFF",
+    dummy=b"\xff\xff\xff",
 )
 
 DEFAULT_PATH = OrderedDict(
@@ -118,14 +118,14 @@ DEFAULT_PATH = OrderedDict(
     unk2=-1,
     pnt_start_idx=0,
     pnt_total_count=0,
-    unk3=b"\xFF\xFF\xFF\xFF\x00\xFF",
+    unk3=b"\xff\xff\xff\xff\x00\xff",
 )
 
 DEFAULT_PNT = OrderedDict(
     posx=0.0,
     posy=0.0,
     posz=0.0,
-    unk=b"\xFF\xFF\xFF\xFF",
+    unk=b"\xff\xff\xff\xff",
 )
 
 # cutscenes to use to set storyflags, sceneflags and itemflags
@@ -1494,6 +1494,7 @@ class GamePatcher:
         self.do_rel_patch()
         self.do_patch_title_screen_logo()
         self.do_patch_custom_dowsing_images()
+        self.do_patch_pause_menu_ui()
 
         music_rando(
             self.placement_file, self.modified_extract_path, self.actual_extract_path
@@ -1585,6 +1586,12 @@ class GamePatcher:
             self.add_asm_patch("dungeon_dowsing")
         if self.placement_file.options["no-enemy-music"]:
             self.add_asm_patch("no_enemy_music")
+        if self.placement_file.options["ammo-availability"] == "Scarce":
+            self.add_asm_patch("ammo_drops_remove")
+        else:
+            self.add_asm_patch("ammo_drops_add")
+        if self.placement_file.options["skip-harp-playing"]:
+            self.add_asm_patch("skip_harp_playing")
         # GoT patch depends on required sword
         # cmpwi r0, (insert sword)
         self.all_asm_patches["d_a_obj_time_door_beforeNP.rel"][0xD48] = {
@@ -2760,7 +2767,7 @@ class GamePatcher:
             for (id, room), (params, actor_name) in loc_params:
                 # replace the dusk relic objects with randomized items
                 if trial_relic_patches and actor_name == "AncJwls":
-                    (sceneflag, itemid) = trial_relic_patches.pop()
+                    sceneflag, itemid = trial_relic_patches.pop()
                     # 9 is the rando item subtype forcing a textbox
                     params1 = 0xFF9C0200
                     params1 = mask_shift_set(params1, 0xFF, 10, sceneflag)
@@ -3132,6 +3139,12 @@ class GamePatcher:
             if "id" in new_obj:
                 new_obj["id"] = (new_obj["id"] & ~0x3FF) | next_id
                 next_id += 1
+            # Prevent ammo pots getting ids that collide with viewclip indexes
+            if new_obj.get("name") == "Tubo":
+                id = new_obj.get("id", -1)
+
+                if id != -1 and id < 0xF000:
+                    new_obj["id"] = id | 0xF000
             if layer is None:
                 if not objtype in bzs:
                     bzs[objtype] = []
@@ -3751,6 +3764,37 @@ class GamePatcher:
         logodata = (self.rando_root_path / "assets" / "logo.tpl").read_bytes()
         arc.set_file_data("timg/tr_wiiKing2Logo_00.tpl", logodata)
         title_2D_path.write_bytes(arc.to_buffer())
+
+    def do_patch_pause_menu_ui(self):
+        menu_pause_path = (
+            self.modified_extract_path
+            / "DATA"
+            / "files"
+            / "US"
+            / "Layout"
+            / "MenuPause.arc"
+        )
+        data = menu_pause_path.read_bytes()
+        arc = U8File.parse_u8(BytesIO(data))
+
+        # patch tablets
+        sekiban_brlan_data = (
+            self.rando_root_path / "assets" / "tablets" / "pause_00_sekiban.brlan"
+        ).read_bytes()
+        arc.add_file_data("anim/pause_00_sekiban.brlan", sekiban_brlan_data)
+
+        for suffix in ["3", "4", "5", "6"]:
+            name = f"tr_sekiban_0{suffix}.tpl"
+            tpl_data = (self.rando_root_path / "assets" / "tablets" / name).read_bytes()
+            arc.add_file_data("timg/" + name, tpl_data)
+
+        # patch pause menu for mogma mitts fix
+        pause_00_brlyt_data = (
+            self.rando_root_path / "assets" / "pause_00.brlyt"
+        ).read_bytes()
+        arc.add_file_data("blyt/pause_00.brlyt", pause_00_brlyt_data)
+
+        menu_pause_path.write_bytes(arc.to_buffer())
 
     def do_patch_custom_dowsing_images(self):
         # patch propeller dowsing image; used for chest dowsing

@@ -9,12 +9,12 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [windows-latest]
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.10"]
     steps:
-      - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Setup poetry
@@ -25,6 +25,12 @@ jobs:
           POETRY_VIRTUALENVS_CREATE: false
       - name: Test if the formatting is correct
         run: python3 -mblack . --check
+      - name: Install any missing Qt dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qtbase5-dev
+          sudo apt-get install -y libxcb-cursor0
       - name: Build distribution
         run: python3 -mPyInstaller ssrando.spec
       - name: Run tests
@@ -51,7 +57,7 @@ jobs:
         with:
           file: "pyproject.toml"
           field: "tool.poetry.version"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: Skyward Sword Randomizer v${{ steps.read_toml.outputs.value }}
+          name: Skyward Sword Randomizer v${{ steps.read_toml.outputs.value }} ${{ runner.os }}
           path: dist

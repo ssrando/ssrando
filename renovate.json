@@ -1,12 +1,17 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base",
+    "config:recommended",
     "group:allNonMajor",
     "schedule:monthly"
   ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": "monthly"
+  },
   "ignoreDeps": [
-    "python"
+    "python",
+    "rust"
   ],
   "updateNotScheduled": false
 }

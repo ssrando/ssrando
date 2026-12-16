@@ -115,6 +115,8 @@ main.dol:
     ITEM_GET_BOTTLE_POUCH_SLOT: 0x8057398c
     getKeyPieceCount: 0x802522f0
     getGratitudeCrystalCount: 0x80252710
+    processSpecialItemDropIndex: 0x800c7bb0
+    spawnDrop: 0x80248c90
     # ----------------- TEXT ----------------------------------
     CharWriter__SetupGX: 0x8042db90
     CharWriter__GetFontWidth: 0x8042e610
@@ -168,3 +170,7 @@ d_a_shop_sampleNP.rel:
     SHOP_ITEMS: 0x6D8C
 d_a_obj_time_boatNP.rel:
     AcOTimeBoat__checkActivatedStoryflag: 0x3D70
+d_a_obj_warpNP.rel:
+    lbl_state_gate_wait_to_open_gate: 0x27F0
+    lbl_state_gate_wait_cleanup: 0x281C
+    AcOWarp__checkHasSongItem: 0x42E0
