@@ -2112,7 +2112,7 @@ class Ui_MainWindow(object):
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_logic_settings), QCoreApplication.translate("MainWindow", u"Logic Settings", None))
         self.box_stone_hints.setTitle(QCoreApplication.translate("MainWindow", u"Gossip Stone Hints", None))
         self.label_for_option_hint_distribution.setText(QCoreApplication.translate("MainWindow", u"Hint Distribution", None))
-        self.option_cube_sots.setText(QCoreApplication.translate("MainWindow", u"Separate Cube SotS Hints", None))
+        self.option_cube_sots.setText(QCoreApplication.translate("MainWindow", u"Separate Cube SotS/item Hints", None))
         self.option_precise_item.setText(QCoreApplication.translate("MainWindow", u"Precise Item Hints", None))
         self.option_hint_importance.setText(QCoreApplication.translate("MainWindow", u"Hint Importance", None))
         self.box_other_hints.setTitle(QCoreApplication.translate("MainWindow", u"Other Hints", None))
