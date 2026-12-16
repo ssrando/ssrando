@@ -3,6 +3,7 @@
 ## Dev
 ### Additions
 - Add option to have Fi hint the required randomized dungeon entrances (by SpaceRawk)
+- Add Comprehensive song hints, they have a "headline" item, that is, an item that is named in the hint, it also lists the count of additionally useful items (by YourAverageLink)
 ### Changes
 - Cube SotS hints now hint their specific region (even if the region only has one goddess cube) (by YourAverageLink)
 - Prevents the goddess chest region from being hinted barren (by YourAverageLink)
