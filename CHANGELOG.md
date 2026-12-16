@@ -4,6 +4,8 @@
 ### Additions
 - Add option to have Fi hint the required randomized dungeon entrances (by SpaceRawk)
 ### Changes
+- Cube SotS hints now hint their specific region (even if the region only has one goddess cube) (by YourAverageLink)
+- Prevents the goddess chest region from being hinted barren (by YourAverageLink)
 ### Bugfixes
 
 ## 2.3.0
