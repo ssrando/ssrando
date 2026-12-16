@@ -2,6 +2,7 @@
 
 ## Dev
 ### Additions
+- Add option to have Fi hint the required randomized dungeon entrances (by SpaceRawk)
 ### Changes
 ### Bugfixes
 

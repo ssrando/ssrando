@@ -751,9 +751,27 @@
     type: flowadd
     flow:
       type: type1
-      next: -1
+      next: -1 # is patched in gamepatches to go to "Display Fi Pre Dungeon Entrances Text" when needed
       param3: 68
       param4: Fi Required Dungeon Text
+  - name: Fi Pre Dungeon Entrances Text
+    type: textadd
+    unk1: 2
+    text: "To challenge us, the goddesses have\n<r<displaced the dungeons>> around this\nworld...\n(<ye<Entrance →>> <b<Dungeon>>)"
+  - name: Display Fi Pre Dungeon Entrances Text
+    type: flowadd
+    flow:
+      type: type1
+      next: Display Fi Dungeon Entrances Text
+      param3: 68
+      param4: Fi Pre Dungeon Entrances Text
+  - name: Display Fi Dungeon Entrances Text
+    type: flowadd
+    flow:
+      type: type1
+      next: -1
+      param3: 68
+      param4: Fi Dungeon Entrances Text # text is generated in gamepatches
 #flows for info option
   - name: Fi Info and Warp Text
     type: textadd
