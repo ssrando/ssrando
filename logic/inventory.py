@@ -153,10 +153,10 @@ class Inventory:
 
     def __le__(self, other):
         """Define inclusion"""
-        return self.intset.issubset(other.intset)
+        return self.bitset | other.bitset == other.bitset
 
     def __eq__(self, other):
-        return self.intset == other.intset
+        return self.bitset == other.bitset
 
     def __hash__(self):
         return hash(self.bitset)
