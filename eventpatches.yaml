@@ -1625,7 +1625,7 @@
     index: 410
     flow:
       next: Show Rerandomize Treasure Question
-  - name: Rerandomize Treasure Question
+  - name: Rerandomize Treasure/Bugs Question
     type: textadd
     text: "Want to sell something different?\n[1]Yes[2-]No"
   - name: Show Rerandomize Treasure Question
@@ -1634,15 +1634,15 @@
       type: type1
       next: Treasure Question Switch
       param3: 115
-      param4: Rerandomize Treasure Question
+      param4: Rerandomize Treasure/Bugs Question
   - name: Rerandomize Treasure
     type: flowadd
     flow:
       type: type3
       subType: 1
-      param1: 9 # custom actor action done with asm
-      param2: 0 # item
-      param3: 33 # make actor do something
+      param1: 652 # treasure column storyflag
+      param2: 4 # choice count
+      param3: 77 # rando custom flow to rerandomize the storyflag
       next: 495 # ask to buy again
       param4: 0
       param5: 0
@@ -1654,6 +1654,38 @@
       param3: 0
     cases:
       - Rerandomize Treasure
+      - -1
+  - name: to rerandomize bugs question
+    type: flowpatch
+    index: 473
+    flow:
+      next: Show Rerandomize Bugs Question
+  - name: Show Rerandomize Bugs Question
+    type: flowadd
+    flow:
+      type: type1
+      next: Bug Question Switch
+      param3: 115
+      param4: Rerandomize Treasure/Bugs Question
+  - name: Rerandomize Bugs
+    type: flowadd
+    flow:
+      type: type3
+      subType: 1
+      param1: 652 # bug column storyflag
+      param2: 4 # choice count
+      param3: 77 # rando custom flow to rerandomize the storyflag
+      next: 476 # ask to buy again
+      param4: 0
+      param5: 0
+  - name: Bug Question Switch
+    type: switchadd
+    flow:
+      subType: 6
+      param2: 0
+      param3: 0
+    cases:
+      - Rerandomize Bugs
       - -1
   - name: Skip to end of fledge 2
     type: flowpatch

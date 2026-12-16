@@ -8,6 +8,7 @@
 - Cube SotS hints now hint their specific region (even if the region only has one goddess cube) (by YourAverageLink)
 - Prevents the goddess chest region from being hinted barren (by YourAverageLink)
 - When the cube-sots setting is enabled, zone item hints also mention when the item is in a goddess chest
+- Give option to sell different items to Strich too, so selling bugs and treasure now both have it
 ### Bugfixes
 
 ## 2.3.0
