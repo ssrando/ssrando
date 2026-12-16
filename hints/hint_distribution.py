@@ -435,10 +435,7 @@ class HintDistribution:
         silent_realm_checks_rev = SILENT_REALM_CHECKS_REV(self.areas.short_to_full)
         trial_rando = self.options["randomize-trials"]
 
-        if self.options["hint-importance"]:
-            importance = self.logic.get_importance_for_item(item)
-        else:
-            importance = HINT_IMPORTANCE.Null
+        importance = self.get_hint_importance_for_item(item)
 
         if trial_rando and loc in silent_realm_checks_rev:
             trial = silent_realm_checks_rev[loc]
@@ -464,12 +461,9 @@ class HintDistribution:
             return self._create_sometimes_hint()
         self.hinted_locations.append(loc)
 
-        if self.options["hint-importance"]:
-            importance = self.logic.get_importance_for_item(item)
-        else:
-            importance = HINT_IMPORTANCE.Null
-
-        return LocationHint("sometimes", loc, item, importance, text)
+        return LocationHint(
+            "sometimes", loc, item, self.get_hint_importance_for_item(item), text
+        )
 
     def _create_bk_hint(self):
         if not self.required_boss_keys:
@@ -486,12 +480,9 @@ class HintDistribution:
             return self._create_bk_hint()
         self.hinted_locations.append(loc)
 
-        if self.options["hint-importance"]:
-            importance = self.logic.get_importance_for_item(item)
-        else:
-            importance = HINT_IMPORTANCE.Null
-
-        return LocationHint("boss_key", loc, item, importance, text)
+        return LocationHint(
+            "boss_key", loc, item, self.get_hint_importance_for_item(item), text
+        )
 
     def _create_item_hint(self):
         if not self.hintable_items:
@@ -504,10 +495,7 @@ class HintDistribution:
             return self._create_item_hint()
         self.hinted_locations.append(loc)
 
-        if self.options["hint-importance"]:
-            importance = self.logic.get_importance_for_item(item)
-        else:
-            importance = HINT_IMPORTANCE.Null
+        importance = self.get_hint_importance_for_item(item)
 
         if self.options["precise-item"]:
             text = self.areas.checks[loc].get("text")
@@ -537,12 +525,9 @@ class HintDistribution:
             text = self.areas.checks[loc].get("text")
         self.hinted_locations.append(loc)
 
-        if self.options["hint-importance"]:
-            importance = self.logic.get_importance_for_item(item)
-        else:
-            importance = HINT_IMPORTANCE.Null
-
-        return LocationHint("random", loc, item, importance, text)
+        return LocationHint(
+            "random", loc, item, self.get_hint_importance_for_item(item), text
+        )
 
     def _create_sots_goal_hint(self, goal_mode=False):
         if goal_mode:
@@ -663,3 +648,9 @@ class HintDistribution:
 
     def get_junk_text(self):
         return self.junk_hints.pop()
+
+    def get_hint_importance_for_item(self, item):
+        if self.options["hint-importance"]:
+            return self.logic.get_importance_for_item(item)
+        else:
+            return HINT_IMPORTANCE.Null
